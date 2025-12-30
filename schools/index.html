@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduSearch – Find Schools Easily</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Link external CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header & Menu -->
+  <header>
+    <div class="container" role="navigation" aria-label="Main">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div class="brand" id="site-brand" data-test="brand">EduSearch</div>
+        <nav>
+          <a href="#home" id="menu-home" data-test="menu-home" class="active">Home</a>
+          <a href="#schools" id="menu-schools" data-test="menu-schools">Schools</a>
+          <a href="#contact" id="menu-contact" data-test="menu-contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- ======================= HOME SECTION ======================= -->
+    <section class="card" id="home-section" data-test="home-section" aria-labelledby="home-title">
+      <div class="hero">
+        <h1 id="home-title">Find the Right School, Fast</h1>
+        <p class="muted">
+          Search by <span class="badge">Course-Type</span> and <span class="badge">City</span>.
+          Filter further by school name to narrow down results.
+        </p>
+        <div class="hero-actions">
+          <button id="home-cta-search" data-test="home-cta-search" class="btn-outline">Go to Schools</button>
+          <button id="home-cta-learn" data-test="home-cta-learn">How it works</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;" class="grid grid-3">
+        <div class="feature" data-test="feature-accurate">
+          <h3>Accurate Filters</h3>
+          <p class="muted">
+            Pick from standardized course types like <strong>CBSE</strong>, <strong>ICSE</strong>, and <strong>State Board</strong>.
+          </p>
+        </div>
+        <div class="feature" data-test="feature-cities">
+          <h3>Popular Cities</h3>
+          <p class="muted">
+            Search across major cities such as <strong>Pune</strong>, Mumbai, Delhi, Chennai, and Bengaluru.
+          </p>
+        </div>
+        <div class="feature" data-test="feature-automation">
+          <h3>Automation‑Friendly</h3>
+          <p class="muted">
+            Stable IDs and <code>data-test</code> attributes for reliable Selenium tests in Chrome/Firefox.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <h2>Popular Cities</h2>
+        <div class="grid grid-2">
+          <div class="feature">
+            <strong>Pune</strong>
+            <p class="muted">Known for reputed CBSE institutions and education hubs.</p>
+          </div>
+          <div class="feature">
+            <strong>Mumbai</strong>
+            <p class="muted">Diverse schooling options with strong extracurriculars.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SCHOOLS SECTION ======================= -->
+    <section class="card" id="schools-section" data-test="schools-section" aria-labelledby="schools-title" style="display:none;">
+      <h1 id="schools-title">Search For Schools</h1>
+      <p class="muted">Use the filters below to find schools by course type and city.</p>
+
+      <!-- Search Form -->
+      <form id="search-form" data-test="search-form" aria-describedby="search-help">
+        <span id="search-help" class="sr-only">Select course type and city, then press Search.</span>
+
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="courseType" id="label-courseType">Course-Type</label>
+            <select id="courseType" name="courseType" data-test="dropdown-courseType" aria-labelledby="label-courseType">
+              <option value="" selected>-- Select Course-Type --</option>
+              <option value="CBSE">CBSE</option>
+              <option value="ICSE">ICSE</option>
+              <option value="State Board">State Board</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="city" id="label-city">City</label>
+            <select id="city" name="city" data-test="dropdown-city" aria-labelledby="label-city">
+              <option value="" selected>-- Select City --</option>
+              <option value="Pune">Pune</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Bengaluru">Bengaluru</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="schoolName" id="label-schoolName">School Name (optional)</label>
+            <input type="text" id="schoolName" name="schoolName" placeholder="e.g., Harmony"
+                   data-test="textbox-schoolName" aria-labelledby="label-schoolName" />
+          </div>
+
+          <div class="field" style="align-self:end;">
+            <button type="submit" id="btn-search" data-test="button-search" aria-label="Search">
+              Search
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Results -->
+      <div class="results" id="results" data-test="results" aria-live="polite" aria-busy="false">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ======================= CONTACT SECTION (placeholder) ======================= -->
+    <section class="card" id="contact-section" data-test="contact-section" aria-labelledby="contact-title" style="display:none;">
+      <h1 id="contact-title">Contact</h1>
+      <p class="muted">This is a demo site for automation practice. For inquiries, use the menu actions or triggers in your test scripts.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="container">
+    <p class="muted">© <span id="year"></span> EduSearch</p>
+  </footer>
+
+  <!-- External JS -->
+  <script src="app.js"></script>
+</body>
+</html>
+

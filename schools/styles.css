@@ -1,0 +1,101 @@
+
+/* Simple, cross‑browser CSS */
+:root {
+  --bg: #f8fafc;
+  --text: #1f2937;
+  --primary: #2563eb;
+  --border: #e5e7eb;
+  --accent: #10b981;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Header & Navigation */
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.brand { font-weight: 700; color: var(--primary); font-size: 1.2rem; }
+
+nav {
+  display: flex; gap: 12px; align-items: center;
+}
+nav a {
+  text-decoration: none; color: #374151; padding: 8px 12px; border-radius: 6px;
+  display: inline-block;
+}
+nav a.active, nav a:hover { background: #eef2ff; color: var(--primary); }
+
+main { padding: 24px 0; }
+.card {
+  background: white; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+}
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+.field { display: grid; gap: 6px; }
+label { font-size: 0.95rem; }
+select, input[type="text"], button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+}
+button {
+  background: var(--primary);
+  color: white; cursor: pointer; border: none;
+}
+button:hover { filter: brightness(0.95); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); border: 0;
+}
+.muted { color: #6b7280; }
+.badge {
+  display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eef2ff; color: var(--primary);
+  font-size: 0.85rem; border: 1px solid var(--border);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(90deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+.hero h1 { margin: 0 0 8px 0; }
+.hero p { margin: 0 0 16px 0; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-outline {
+  background: white; color: var(--primary); border: 1px solid var(--primary);
+}
+
+/* Feature cards */
+.feature {
+  background: white; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+}
+.feature h3 { margin-top: 0; margin-bottom: 8px; }
+
+/* Results */
+.results { margin-top: 20px; }
+.result-item {
+  background: white; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px;
+}
+
+/* Footer */
+footer { padding-bottom: 24px; }
